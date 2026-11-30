@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.4.6
+
+- Update github.com/petermattis/goid v0.0.0-20261109124353-7cfa343ad0ab → v0.0.0-20261130150734-ea4830277a12.
+- Update github.com/tidwall/gjson v1.20.4 → v1.20.7.
+- Update github.com/tidwall/pretty v1.3.0 → v1.3.1.
+- Update github.com/tidwall/sjson v1.2.9 → v1.2.11.
+- Update golang.org/x/exp v0.0.0-20261113113407-e3970619a1a4 → v0.0.0-20261128033645-f63ec7c7eed0.
+- Update golang.org/x/net v0.62.0 → v0.63.0.
+
 ## 1.4.5
 
 - Update mautrix-go v0.32.0 → v0.33.0.
