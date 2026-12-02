@@ -12,7 +12,7 @@ RUN wget -qO- "https://github.com/element-hq/element-web/releases/download/${ELE
 FROM busybox:1.38-musl AS busybox
 
 # The upstream image is distroless; add a static busybox for the shell and web server
-FROM ghcr.io/continuwuity/continuwuity:v26.9.4
+FROM ghcr.io/continuwuity/continuwuity:v26.11.0
 COPY --from=busybox /bin/busybox /bin/busybox
 RUN ["/bin/busybox", "--install", "-s", "/bin"]
 RUN mkdir -p -m 1777 /tmp

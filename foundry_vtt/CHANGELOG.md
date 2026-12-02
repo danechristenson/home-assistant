@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.8
+
+- Update Node.js 26.13.1 → 26.14.0.
+
 ## 1.0.7
 
 - Update Node.js 26.13.0 → 26.13.1.

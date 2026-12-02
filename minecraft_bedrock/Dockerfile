@@ -5,7 +5,7 @@ COPY botapi/go.mod botapi/*.go botapi/panel.html ./
 RUN CGO_ENABLED=0 go build -trimpath -ldflags "-s -w" -o /minecraft-bot-api .
 
 # itzg/minecraft-bedrock-server: downloads and runs Mojang's Bedrock server
-FROM itzg/minecraft-bedrock-server:2026.11.1
+FROM itzg/minecraft-bedrock-server:2026.12.0
 # The Bedrock version to download, pinned so updates are tested first; the
 # image's own default is "latest"
 ENV VERSION=1.26.66.1
