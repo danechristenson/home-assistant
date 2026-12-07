@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.4.7
+
+- Update github.com/petermattis/goid v0.0.0-20261130150734-ea4830277a12 → v0.0.0-20261202000921-637b57f4e54c.
+- Update github.com/tidwall/gjson v1.20.7 → v1.21.3.
+- Update github.com/tidwall/sjson v1.2.11 → v1.2.12.
+- Update golang.org/x/crypto v0.59.0 → v0.60.0.
+- Update golang.org/x/exp v0.0.0-20261128033645-f63ec7c7eed0 → v0.0.0-20261206190424-7640f1e0f9bf.
+
 ## 1.4.6
 
 - Update github.com/petermattis/goid v0.0.0-20261109124353-7cfa343ad0ab → v0.0.0-20261130150734-ea4830277a12.
