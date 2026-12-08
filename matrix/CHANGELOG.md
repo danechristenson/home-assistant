@@ -1,5 +1,9 @@
 # Changelog
 
+## 26.9.10
+
+- Update Continuwuity v26.11.0 → v26.11.1.
+
 ## 26.9.9
 
 - Update Alpine (Element Web build stage) 3.24 → 3.25.

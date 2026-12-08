@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026.10.12
+
+- Update Bedrock server 1.26.66.1 → 1.26.70.3.
+
 ## 2026.10.11
 
 - Update itzg/minecraft-bedrock-server 2026.11.1 → 2026.12.0.
