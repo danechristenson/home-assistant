@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.1
+
+- Update NPMplus 2026-11-18-r1 → 2026-12-09-r2.
+
 ## 1.1.0
 
 - Removed the one-time import from another NPMplus; the add-on is now

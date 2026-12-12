@@ -1,7 +1,7 @@
 # lk-jwt-service: lets Matrix users into LiveKit calls (static binary)
-FROM ghcr.io/element-hq/lk-jwt-service:0.10.0 AS jwt
+FROM ghcr.io/element-hq/lk-jwt-service:0.10.1 AS jwt
 
-FROM livekit/livekit-server:v1.13.11
+FROM livekit/livekit-server:v1.14.0
 COPY --from=jwt /lk-jwt-service /usr/local/bin/lk-jwt-service
 
 COPY run.sh /run.sh

@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.13.13
+
+- Update LiveKit v1.13.11 → v1.14.0.
+- Update lk-jwt-service 0.10.0 → 0.10.1.
+
 ## 1.13.12
 
 - Update lk-jwt-service 0.9.0 → 0.10.0.
