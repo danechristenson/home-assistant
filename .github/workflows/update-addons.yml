@@ -33,21 +33,38 @@ jobs:
           changed=$(python3 .github/scripts/update_addons.py)
           echo "changed=$(echo $changed)" >> "$GITHUB_OUTPUT"
 
+      # An add-on that fails (twice: a download can fail now and then) is put back
+      # as it was, so it doesn't hold up the others; the job still fails at the end
       - name: Build and smoke-test changed add-ons
+        id: test
         if: steps.check.outputs.changed != ''
         run: |
+          passed=""; failed=""
           for addon in ${{ steps.check.outputs.changed }}; do
-            sh .github/scripts/smoke_test.sh "$addon"
+            if sh .github/scripts/smoke_test.sh "$addon" || sh .github/scripts/smoke_test.sh "$addon"; then
+              passed="$passed $addon"
+            else
+              failed="$failed $addon"
+              git checkout -- "$addon" && git clean -fdq -- "$addon"
+            fi
           done
+          echo "passed=$(echo $passed)" >> "$GITHUB_OUTPUT"
+          echo "failed=$(echo $failed)" >> "$GITHUB_OUTPUT"
 
       - name: Commit
-        if: steps.check.outputs.changed != ''
+        if: steps.test.outputs.passed != ''
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add farmos foundry_vtt matrix matrix_call_relay matrix_group_calls matrix_helper_bot minecraft_bedrock npmplus
-          git commit -m "chore: update ${{ steps.check.outputs.changed }} to latest upstream releases"
+          git commit -m "chore: update ${{ steps.test.outputs.passed }} to latest upstream releases"
           git push
+
+      - name: Fail if an add-on failed its smoke test
+        if: steps.test.outputs.failed != ''
+        run: |
+          echo "::error::Smoke test failed, update left out: ${{ steps.test.outputs.failed }}"
+          exit 1
 
   major:
     # After the daily update, so the pull requests start from the newest main
