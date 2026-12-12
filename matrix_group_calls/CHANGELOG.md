@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.0.0
+
+- Update lk-jwt-service 0.10.1 → 0.11.0.
+- New major version: check the upstream release notes before merging.
+
 ## 1.13.13
 
 - Update LiveKit v1.13.11 → v1.14.0.
