@@ -80,12 +80,18 @@ def latest_element():
     return get_json("https://api.github.com/repos/element-hq/element-web/releases/latest")["tag_name"]
 
 
-def pick(versions, current):
+def pick(versions, current, zero_minor_is_major=False):
     """The version to move to: the newest in the current major version, or with
-    --major the newest of a newer major version. Either way, current if none."""
-    major = version_key(current)[0]
+    --major the newest of a newer major version. Either way, current if none.
+    zero_minor_is_major: for a 0.x upstream that breaks things in minor releases
+    (as semantic versioning allows before 1.0), 0.10 -> 0.11 counts as a new major
+    version and 0.10.0 -> 0.10.1 as an update within it."""
+    def major_of(v):
+        key = version_key(v)
+        return key[:2] if zero_minor_is_major and key[0] == 0 else key[:1]
+    major = major_of(current)
     wanted = (lambda m: m > major) if MAJOR else (lambda m: m == major)
-    return max((v for v in versions if v and wanted(version_key(v)[0])), key=version_key, default=current)
+    return max((v for v in versions if v and wanted(major_of(v))), key=version_key, default=current)
 
 
 def pick_calendar(latest, current):
@@ -142,9 +148,15 @@ def latest_livekit():
     return tag if tag in published else None
 
 
-def latest_lk_jwt():
-    tag = get_json("https://api.github.com/repos/element-hq/lk-jwt-service/releases/latest")["tag_name"].lstrip("v")
-    return tag if ghcr_tag_exists("element-hq/lk-jwt-service", tag) else None
+def lk_jwt_versions(current):
+    """lk-jwt-service's releases, newest of each line kept: it is 0.x and breaks
+    things in minor releases (0.11.0 needs an application service registration),
+    and it backports fixes to the previous line (0.10.1), which "latest" hides."""
+    releases = get_json("https://api.github.com/repos/element-hq/lk-jwt-service/releases?per_page=20")
+    tags = [r["tag_name"].lstrip("v") for r in releases if not r["draft"] and not r["prerelease"]]
+    tags = [t for t in tags if re.fullmatch(r"\d+\.\d+\.\d+", t)]
+    chosen = pick(tags, current, zero_minor_is_major=True)
+    return chosen if chosen == current or ghcr_tag_exists("element-hq/lk-jwt-service", chosen) else current
 
 
 def read_value(text, pattern):
@@ -241,7 +253,7 @@ def update_group_calls():
         "livekit": read_value(text, r"^FROM livekit/livekit-server:(v[\d.]+)$"),
         "lk_jwt": read_value(text, r"^FROM ghcr\.io/element-hq/lk-jwt-service:(\S+) AS jwt$"),
     }
-    latest = {"livekit": pick([latest_livekit()], current["livekit"]), "lk_jwt": pick([latest_lk_jwt()], current["lk_jwt"])}
+    latest = {"livekit": pick([latest_livekit()], current["livekit"]), "lk_jwt": lk_jwt_versions(current["lk_jwt"])}
     changes = {k: (current[k], latest[k]) for k in current if version_key(latest[k]) > version_key(current[k])}
     if not changes:
         return False
