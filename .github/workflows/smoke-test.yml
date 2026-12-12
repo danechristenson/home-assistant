@@ -1,8 +1,8 @@
 name: Smoke test
 
 # Pull requests that change an add-on: build it the way Home Assistant does and
-# check it starts (.github/scripts/smoke_test.sh). Shows as the "smoke test"
-# check beside the merge button. The major-update pull requests get the same
+# check it starts (.github/scripts/smoke_test.sh). One job per changed add-on,
+# each its own "smoke test (<add-on>)" check beside the merge button. The major-update pull requests get the same
 # check from major_updates.sh, since pull requests opened by the workflow's
 # own token don't start workflows.
 
@@ -14,9 +14,10 @@ permissions:
   contents: read
 
 jobs:
-  smoke:
-    name: smoke test
+  changes:
     runs-on: ubuntu-26.04
+    outputs:
+      addons: ${{ steps.changed.outputs.addons }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -28,11 +29,19 @@ jobs:
           changed=$(git diff --name-only "origin/${{ github.base_ref }}...HEAD" \
             | cut -d/ -f1 | sort -u \
             | while read -r dir; do if [ -f "$dir/config.yaml" ]; then echo "$dir"; fi; done)
-          echo "addons=$(echo $changed)" >> "$GITHUB_OUTPUT"
+          echo "addons=$(echo "$changed" | jq -Rnc '[inputs | select(length > 0)]')" >> "$GITHUB_OUTPUT"
 
-      - name: Build and smoke-test them
-        if: steps.changed.outputs.addons != ''
-        run: |
-          for addon in ${{ steps.changed.outputs.addons }}; do
-            sh .github/scripts/smoke_test.sh "$addon"
-          done
+  smoke:
+    name: smoke test (${{ matrix.addon }})
+    needs: changes
+    if: needs.changes.outputs.addons != '[]'
+    strategy:
+      fail-fast: false
+      matrix:
+        addon: ${{ fromJSON(needs.changes.outputs.addons) }}
+    runs-on: ubuntu-26.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Build and smoke-test
+        run: sh .github/scripts/smoke_test.sh ${{ matrix.addon }}

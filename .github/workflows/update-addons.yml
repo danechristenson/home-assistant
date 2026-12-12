@@ -2,7 +2,7 @@ name: Update add-ons
 
 # Daily: bump the add-ons to the latest upstream releases within their
 # current major version, build and smoke-test them, and commit to main only if
-# they pass. Home Assistant then offers the update (or installs it, with Auto
+# they pass. One job per add-on, so a failing one doesn't hold up the others. Home Assistant then offers the update (or installs it, with Auto
 # update on). New major versions go to a pull request per add-on instead
 # (needs Settings → Actions → General → "Allow GitHub Actions to create and
 # approve pull requests").
@@ -23,53 +23,49 @@ concurrency:
 
 jobs:
   update:
+    name: update ${{ matrix.addon }}
+    strategy:
+      fail-fast: false
+      matrix:
+        addon: [farmos, foundry_vtt, matrix, matrix_call_relay, matrix_group_calls, matrix_helper_bot, minecraft_bedrock, npmplus]
     runs-on: ubuntu-26.04
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0   # full history, so the rebase before pushing always finds the common commit
 
       - name: Check for new upstream releases
         id: check
-        run: |
-          changed=$(python3 .github/scripts/update_addons.py)
-          echo "changed=$(echo $changed)" >> "$GITHUB_OUTPUT"
+        run: echo "changed=$(python3 .github/scripts/update_addons.py --only ${{ matrix.addon }})" >> "$GITHUB_OUTPUT"
 
-      # An add-on that fails (twice: a download can fail now and then) is put back
-      # as it was, so it doesn't hold up the others; the job still fails at the end
-      - name: Build and smoke-test changed add-ons
-        id: test
+      # Twice: a download can fail now and then
+      - name: Build and smoke-test
         if: steps.check.outputs.changed != ''
-        run: |
-          passed=""; failed=""
-          for addon in ${{ steps.check.outputs.changed }}; do
-            if sh .github/scripts/smoke_test.sh "$addon" || sh .github/scripts/smoke_test.sh "$addon"; then
-              passed="$passed $addon"
-            else
-              failed="$failed $addon"
-              git checkout -- "$addon" && git clean -fdq -- "$addon"
-            fi
-          done
-          echo "passed=$(echo $passed)" >> "$GITHUB_OUTPUT"
-          echo "failed=$(echo $failed)" >> "$GITHUB_OUTPUT"
+        run: sh .github/scripts/smoke_test.sh ${{ matrix.addon }} || sh .github/scripts/smoke_test.sh ${{ matrix.addon }}
 
+      # The other add-ons' jobs push too: rebase onto theirs (different folders, so no conflicts)
       - name: Commit
-        if: steps.test.outputs.passed != ''
+        if: steps.check.outputs.changed != ''
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add farmos foundry_vtt matrix matrix_call_relay matrix_group_calls matrix_helper_bot minecraft_bedrock npmplus
-          git commit -m "chore: update ${{ steps.test.outputs.passed }} to latest upstream releases"
-          git push
-
-      - name: Fail if an add-on failed its smoke test
-        if: steps.test.outputs.failed != ''
-        run: |
-          echo "::error::Smoke test failed, update left out: ${{ steps.test.outputs.failed }}"
+          git add ${{ matrix.addon }}
+          git commit -m "chore: update ${{ matrix.addon }} to latest upstream releases"
+          for try in 1 2 3 4 5; do
+            git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0
+            sleep $((try * 5))
+          done
           exit 1
 
   major:
-    # After the daily update, so the pull requests start from the newest main
+    # After the daily updates, so the pull requests start from the newest main
+    name: major ${{ matrix.addon }}
     needs: update
     if: ${{ !cancelled() }}
+    strategy:
+      fail-fast: false
+      matrix:
+        addon: [farmos, foundry_vtt, matrix, matrix_call_relay, matrix_group_calls, matrix_helper_bot, minecraft_bedrock, npmplus]
     runs-on: ubuntu-26.04
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -77,7 +73,7 @@ jobs:
           ref: main
           fetch-depth: 0
 
-      - name: Open pull requests for new major versions
+      - name: Open a pull request for a new major version
         env:
           GH_TOKEN: ${{ github.token }}
-        run: sh .github/scripts/major_updates.sh
+        run: sh .github/scripts/major_updates.sh ${{ matrix.addon }}

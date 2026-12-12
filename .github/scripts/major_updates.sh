@@ -12,8 +12,8 @@
 # reopened, until an even newer major version comes out. An open one is
 # rebuilt when main has moved on, so it stays mergeable.
 #
-# Usage: major_updates.sh            (in the workflow; needs GH_TOKEN)
-#        DRY_RUN=1 major_updates.sh  (local: build and test, but don't push or open anything)
+# Usage: major_updates.sh [add-on...]  (in the workflow, one add-on per job; needs GH_TOKEN; none = all)
+#        DRY_RUN=1 major_updates.sh    (local: build and test, but don't push or open anything)
 set -eu
 
 ROOT=$(cd "$(dirname "$0")/../.." && pwd)
@@ -26,7 +26,8 @@ run() {
     if [ -n "$DRY_RUN" ]; then echo "(dry run) $*"; else "$@"; fi
 }
 
-for addon in farmos foundry_vtt matrix matrix_call_relay matrix_group_calls matrix_helper_bot minecraft_bedrock npmplus; do
+ADDONS=${*:-farmos foundry_vtt matrix matrix_call_relay matrix_group_calls matrix_helper_bot minecraft_bedrock npmplus}
+for addon in $ADDONS; do
     branch="major/$addon"
     git checkout -q -B "$branch" "$BASE"
     if [ -z "$(python3 .github/scripts/update_addons.py --major --only "$addon")" ]; then
