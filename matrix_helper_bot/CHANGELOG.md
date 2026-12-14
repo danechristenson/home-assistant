@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.4.8
+
+- Update github.com/mattn/go-sqlite3 v1.14.53 → v1.14.55.
+- Update golang.org/x/crypto v0.60.0 → v0.61.0.
+- Update golang.org/x/exp v0.0.0-20261206190424-7640f1e0f9bf → v0.0.0-20261211212107-2c960c75c82f.
+- Update golang.org/x/net v0.63.0 → v0.65.0.
+- Update golang.org/x/sys v0.50.0 → v0.51.0.
+- Update golang.org/x/text v0.44.0 → v0.45.0.
+
 ## 1.4.7
 
 - Update github.com/petermattis/goid v0.0.0-20261130150734-ea4830277a12 → v0.0.0-20261202000921-637b57f4e54c.
