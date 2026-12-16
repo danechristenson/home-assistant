@@ -5,7 +5,7 @@
 # (continuwuity#1911, #2091; declined in #16).
 FROM ghcr.io/element-hq/lk-jwt-service:0.10.1 AS jwt
 
-FROM livekit/livekit-server:v1.14.0
+FROM livekit/livekit-server:v1.14.1
 COPY --from=jwt /lk-jwt-service /usr/local/bin/lk-jwt-service
 
 COPY run.sh /run.sh

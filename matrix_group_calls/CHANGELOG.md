@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.13.14
+
+- Update LiveKit v1.14.0 → v1.14.1.
+
 ## 1.13.13
 
 - Update LiveKit v1.13.11 → v1.14.0.
