@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.4.9
+
+- Update mautrix-go v0.33.0 → v0.34.0.
+- Update github.com/petermattis/goid v0.0.0-20261202000921-637b57f4e54c → v0.0.0-20261216001037-62aa10022a66.
+- Update go.mau.fi/util v0.11.1 → v0.12.0.
+- Update golang.org/x/crypto v0.61.0 → v0.62.0.
+- Update golang.org/x/exp v0.0.0-20261211212107-2c960c75c82f → v0.0.0-20261214193729-c46b427933ef.
+
 ## 1.4.8
 
 - Update github.com/mattn/go-sqlite3 v1.14.53 → v1.14.55.
