@@ -1,5 +1,9 @@
 # Changelog
 
+## 26.9.11
+
+- Update Element Web v1.12.36 → v1.12.37.
+
 ## 26.9.10
 
 - Update Continuwuity v26.11.0 → v26.11.1.
