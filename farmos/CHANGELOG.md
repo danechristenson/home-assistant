@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.1.6
+
+- Update farmOS 4.1.0 → 4.1.1.
+
 ## 2.1.5
 
 - Update farmOS 4.0.13 → 4.1.0.
