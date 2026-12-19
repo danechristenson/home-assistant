@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.2
+
+- Update NPMplus 2026-12-09-r2 → 2026-12-19-r1.
+
 ## 1.1.1
 
 - Update NPMplus 2026-11-18-r1 → 2026-12-09-r2.
