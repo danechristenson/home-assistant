@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.4.10
+
+- Update github.com/petermattis/goid v0.0.0-20261216001037-62aa10022a66 → v0.0.0-20261221114632-1a8edc42c58b.
+- Update golang.org/x/exp v0.0.0-20261214193729-c46b427933ef → v0.0.0-20261218190411-d2ce13eaf1d9.
+
 ## 1.4.9
 
 - Update mautrix-go v0.33.0 → v0.34.0.
