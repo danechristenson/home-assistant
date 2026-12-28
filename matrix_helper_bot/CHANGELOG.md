@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.4.11
+
+- Update github.com/petermattis/goid v0.0.0-20261221114632-1a8edc42c58b → v0.0.0-20261228125931-fce0e5ba4d8e.
+- Update github.com/tidwall/gjson v1.21.3 → v1.22.2.
+- Update github.com/tidwall/match v1.2.0 → v1.2.3.
+- Update github.com/tidwall/pretty v1.3.1 → v1.4.0.
+- Update golang.org/x/exp v0.0.0-20261218190411-d2ce13eaf1d9 → v0.0.0-20261221221335-b60be12c2001.
+
 ## 1.4.10
 
 - Update github.com/petermattis/goid v0.0.0-20261216001037-62aa10022a66 → v0.0.0-20261221114632-1a8edc42c58b.
