@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.4.12
+
+- Update Home Assistant base image 3.24 → 3.25.
+
 ## 1.4.11
 
 - Update github.com/petermattis/goid v0.0.0-20261221114632-1a8edc42c58b → v0.0.0-20261228125931-fce0e5ba4d8e.

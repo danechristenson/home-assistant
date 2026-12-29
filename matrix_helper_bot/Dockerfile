@@ -7,6 +7,6 @@ RUN go mod download
 COPY *.go ./
 RUN CGO_ENABLED=1 go build -tags goolm -trimpath -ldflags "-s -w" -o /matrix-helper-bot .
 
-FROM ghcr.io/home-assistant/base:3.24
+FROM ghcr.io/home-assistant/base:3.25
 COPY --from=build /matrix-helper-bot /usr/bin/matrix-helper-bot
 ENTRYPOINT ["/usr/bin/matrix-helper-bot"]
